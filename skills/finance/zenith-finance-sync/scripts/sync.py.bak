@@ -1,0 +1,306 @@
+#!/usr/bin/env python3
+"""
+Zenith Finance to Google Sheets Auto-Sync Script
+Handles the actual synchronization logic for the zenith-finance-sync skill.
+"""
+
+import os
+import json
+import re
+from datetime import datetime
+from pathlib import Path
+
+try:
+    from hermes_constants import display_hermes_home, get_hermes_home
+except ImportError:
+    # Fallback if hermes_constants is not available
+    def get_hermes_home():
+        return os.environ.get('HERMES_HOME', '/root/.hermes')
+    
+    def display_hermes_home():
+        return get_hermes_home()
+
+try:
+    from google.oauth2.credentials import Credentials
+    from google.auth.transport.requests import Request
+    from googleapiclient.discovery import build
+except ImportError as e:
+    print(f"Error importing Google API modules: {e}")
+    print("Make sure you're running this within the Hermes environment")
+    exit(1)
+
+# Configuration
+HERMES_HOME = get_hermes_home()
+TOKEN_PATH = Path(HERMES_HOME) / "google_token.json"
+SPREADSHEET_ID_PATH = Path(HERMES_HOME) / "zenith_spreadsheet_id.txt"
+SYNC_STATE_PATH = Path(HERMES_HOME) / "zenith_sync_state.json"
+TRANSACTIONS_PATH = Path("/Users/adityahimawan/Documents/Obsidian/Notes/Finance/Transactions.md")
+
+# Google API Scopes
+SCOPES = [
+    "https://www.googleapis.com/auth/spreadsheets",
+    "https://www.googleapis.com/auth/drive",
+]
+
+def get_credentials():
+    """Load and refresh credentials from token file."""
+    if not TOKEN_PATH.exists():
+        raise FileNotFoundError(f"Google token not found at {TOKEN_PATH}. Run google-workspace setup first.")
+    
+    creds = Credentials.from_authorized_user_file(str(TOKEN_PATH), SCOPES)
+    if creds.expired and creds.refresh_token:
+        creds.refresh(Request())
+        TOKEN_PATH.write_text(creds.to_json())
+    if not creds.valid:
+        raise Exception("Invalid Google credentials. Re-run setup.")
+    return creds
+
+def get_spreadsheet_id():
+    """Get the target spreadsheet ID from file or environment."""
+    # Check environment variable first
+    spreadsheet_id = os.environ.get("ZENITH_SPREADSHEET_ID")
+    if spreadsheet_id:
+        return spreadsheet_id.strip()
+    
+    # Check file
+    if SPREADSHEET_ID_PATH.exists():
+        return SPREADSHEET_ID_PATH.read_text().strip()
+    
+    return None
+
+def parse_transactions_file(filepath):
+    """Parse Transactions.md and return list of transaction dictionaries."""
+    if not filepath.exists():
+        raise FileNotFoundError(f"Transactions file not found: {filepath}")
+    
+    content = filepath.read_text()
+    
+    # Split by lines first
+    lines = content.strip().split('\\n')
+    
+    transactions = []
+    for line in lines:
+        line = line.strip()
+        # Skip empty lines and informational messages
+        if not line or line.startswith('File unchanged'):
+            continue
+        
+        # Handle cases where multiple transactions are concatenated without newlines
+        # Find all transaction start positions: [YYYY-MM-DD HH:MM]
+        import re
+        start_pattern = r'\\[\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}\\]'
+        matches = list(re.finditer(start_pattern, line))
+        
+        if not matches:
+            # No transaction start found, skip this line
+            continue
+            
+        # Extract each transaction based on start positions
+        for i, start_match in enumerate(matches):
+            start_pos = start_match.start()
+            # End position is either next transaction start or end of line
+            end_pos = matches[i+1].start() if i+1 < len(matches) else len(line)
+            
+            transaction_text = line[start_pos:end_pos].strip()
+            if not transaction_text:
+                continue
+                
+            # Parse individual transaction: [timestamp] | description - RpAmount | Category | Source | Balance
+            match = re.match(r'\\[(\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2})\\]\\s*\\|\\s*(.+?)\\s*\\|\\s*(.+?)\\s*\\|\\s*(.+?)\\s*\\|\\s*(.+)', transaction_text)
+            if not match:
+                print(f"Warning: Could not parse transaction line: {transaction_text}")
+                continue
+            
+            timestamp_str, description_with_amount, category, source, balance_str = match.groups()
+            
+            # Extract amount from description (look for - RpAmount pattern at the end)
+            amount_match = re.search(r'-\\s*Rp([\\d,.]+)$', description_with_amount)
+            if not amount_match:
+                print(f"Warning: Could not extract amount from description: {description_with_amount}")
+                continue
+            
+            amount_str = amount_match.group(1)
+            description = description_with_amount[:amount_match.start()].strip().rstrip('-').strip()
+            
+            # Parse amount (remove Rp, commas, spaces, and convert to float)
+            amount_clean = re.sub(r'[Rp,\\s]', '', amount_str)
+            try:
+                amount = float(amount_clean)
+            except ValueError:
+                print(f"Warning: Could not parse amount: {amount_str}")
+                continue
+            
+            # Parse balance similarly
+            balance_clean = re.sub(r'[Rp,\\s]', '', balance_str)
+            try:
+                balance = float(balance_clean)
+            except ValueError:
+                print(f"Warning: Could not parse balance: {balance_str}")
+                balance = 0.0
+            
+            transactions.append({
+                'timestamp': timestamp_str,
+                'description': description.strip(),
+                'amount': amount,
+                'category': category.strip(),
+                'source': source.strip(),
+                'balance': balance,
+                'raw_line': transaction_text
+            })
+    
+    return transactions
+
+def load_sync_state():
+    """Load the last sync timestamp from state file."""
+    if SYNC_STATE_PATH.exists():
+        try:
+            state = json.loads(SYNC_STATE_PATH.read_text())
+            return state.get('last_sync_timestamp')
+        except (json.JSONDecodeError, FileNotFoundError):
+            pass
+    return None
+
+def save_sync_state(timestamp):
+    """Save the current sync timestamp to state file."""
+    state = {'last_sync_timestamp': timestamp}
+    SYNC_STATE_PATH.write_text(json.dumps(state, indent=2))
+
+def append_to_history_sheet(service, spreadsheet_id, transactions):
+    """Append new transactions to the History sheet."""
+    if not transactions:
+        return 0
+    
+    # Prepare rows for batch append
+    rows = []
+    for tx in transactions:
+        rows.append([
+            tx['timestamp'],
+            tx['description'],
+            tx['amount'],
+            tx['category'],
+            tx['source'],
+            tx['balance']
+        ])
+    
+    # Append to History sheet
+    body = {'values': rows}
+    result = service.spreadsheets().values().append(
+        spreadsheetId=spreadsheet_id,
+        range='History!A:F',
+        valueInputOption='USER_ENTERED',
+        insertDataOption='INSERT_ROWS',
+        body=body
+    ).execute()
+    
+    updated_rows = result.get('updates', {}).get('updatedRows', 0)
+    print(f"Appended {updated_rows} rows to History sheet")
+    return updated_rows
+
+def update_dashboard_summary(service, spreadsheet_id):
+    """Update Dashboard summary with formulas."""
+    # Update the summary metrics with formulas that auto-calculate
+    dashboard_data = [
+        ['Metric', 'Value'],
+        ['Total Income', '=SUMIF(History!E:E, "Income", History!C:C)'],
+        ['Total Expenses', '=SUMIF(History!E:E, "Expense", History!C:C)'],
+        ['Net Savings', '=B2-B3'],
+        ['Last Updated', '=NOW()']
+    ]
+    
+    body = {'values': dashboard_data}
+    result = service.spreadsheets().values().update(
+        spreadsheetId=spreadsheet_id,
+        range='Dashboard!A1:B5',
+        valueInputOption='USER_ENTERED',
+        body=body
+    ).execute()
+    
+    print("Updated Dashboard summary")
+
+def main():
+    """Main synchronization function."""
+    print("🔄 Starting Zenith Finance to Google Sheets sync...")
+    
+    try:
+        # 1. Check authentication
+        print("🔐 Checking Google authentication...")
+        creds = get_credentials()
+        print("✅ Google authentication valid")
+        
+        # 2. Get spreadsheet ID
+        print("📊 Getting spreadsheet ID...")
+        spreadsheet_id = get_spreadsheet_id()
+        if not spreadsheet_id:
+            print("❌ No spreadsheet ID found. Please run the sheet setup first.")
+            print("   Run: hermes skill run zenith-finance-sync setup")
+            return 1
+        print(f"✅ Using spreadsheet ID: {spreadsheet_id}")
+        
+        # 3. Build services
+        print("⚙️  Building Google services...")
+        sheets_service = build('sheets', 'v4', credentials=creds)
+        
+        # 4. Load transactions
+        print("📖 Loading transactions from Obsidian vault...")
+        all_transactions = parse_transactions_file(TRANSACTIONS_PATH)
+        print(f"📋 Found {len(all_transactions)} total transactions")
+        
+        # 5. Determine new transactions
+        last_sync = load_sync_state()
+        if last_sync:
+            print(f"⏰ Last sync timestamp: {last_sync}")
+        else:
+            print("⏰ No previous sync found - will sync all transactions")
+        
+        new_transactions = []
+        if last_sync:
+            # Convert to datetime for comparison
+            try:
+                last_sync_dt = datetime.strptime(last_sync, '%Y-%m-%d %H:%M')
+                for tx in all_transactions:
+                    try:
+                        tx_dt = datetime.strptime(tx['timestamp'], '%Y-%m-%d %H:%M')
+                        if tx_dt > last_sync_dt:
+                            new_transactions.append(tx)
+                    except ValueError:
+                        # If we can't parse timestamp, include it to be safe
+                        new_transactions.append(tx)
+            except ValueError:
+                new_transactions = all_transactions
+        else:
+            new_transactions = all_transactions
+        
+        print(f"🆕 Found {len(new_transactions)} new transactions to sync")
+        
+        if not new_transactions:
+            print("✅ No new transactions to sync")
+            # Still update dashboard in case formulas need refreshing
+            update_dashboard_summary(sheets_service, spreadsheet_id)
+            return 0
+        
+        # 6. Append new transactions to History sheet
+        print("📝 Appending new transactions to History sheet...")
+        appended_count = append_to_history_sheet(sheets_service, spreadsheet_id, new_transactions)
+        
+        # 7. Update Dashboard summary
+        print("📈 Updating Dashboard summary...")
+        update_dashboard_summary(sheets_service, spreadsheet_id)
+        
+        # 8. Save sync state (use the latest transaction timestamp)
+        if new_transactions:
+            latest_tx = max(new_transactions, key=lambda x: x['timestamp'])
+            save_sync_state(latest_tx['timestamp'])
+            print(f"⏰ Saved sync state: {latest_tx['timestamp']}")
+        
+        print(f"✅ Sync complete! Synced {appended_count} new transactions")
+        print(f"📊 Spreadsheet: https://docs.google.com/spreadsheets/d/{spreadsheet_id}")
+        return 0
+        
+    except Exception as e:
+        print(f"❌ Error during sync: {e}")
+        import traceback
+        traceback.print_exc()
+        return 1
+
+if __name__ == "__main__":
+    exit(main())
