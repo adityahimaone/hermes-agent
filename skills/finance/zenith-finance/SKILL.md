@@ -7,6 +7,7 @@ license: MIT
 metadata:
   hermes:
     tags: ["Finance", "Accounting", "Budget", "OCR", "Asset Management", "Zenith"]
+metadata.hermes.tags: []
 ---
 
 # Zenith Finance Agent

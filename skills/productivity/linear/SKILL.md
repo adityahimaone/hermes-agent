@@ -10,6 +10,7 @@ prerequisites:
 metadata:
   hermes:
     tags: [Linear, Project Management, Issues, GraphQL, API, Productivity]
+metadata.hermes.tags: []
 ---
 
 # Linear — Issue & Project Management

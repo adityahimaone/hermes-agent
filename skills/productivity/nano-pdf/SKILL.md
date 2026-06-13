@@ -8,6 +8,7 @@ metadata:
   hermes:
     tags: [PDF, Documents, Editing, NLP, Productivity]
     homepage: https://pypi.org/project/nano-pdf/
+metadata.hermes.tags: []
 ---
 
 # nano-pdf

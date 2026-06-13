@@ -2,6 +2,9 @@
 name: context-optimization
 description: Optimize Hermes context usage — expand RTK coverage, prune sessions, manage memory, set up auto-prune cron. Use when token usage is high or RTK coverage is low.
 category: software-development
+version: 1.0.0
+license: MIT
+metadata.hermes.tags: []
 ---
 
 # Context Optimization Workflow

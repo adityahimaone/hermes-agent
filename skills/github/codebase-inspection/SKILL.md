@@ -10,6 +10,7 @@ metadata:
     related_skills: [github-repo-management]
 prerequisites:
   commands: [pygount]
+metadata.hermes.tags: []
 ---
 
 # Codebase Inspection with pygount

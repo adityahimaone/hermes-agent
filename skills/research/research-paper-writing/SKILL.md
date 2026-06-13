@@ -13,7 +13,7 @@ metadata:
     category: research
     related_skills: [arxiv, ml-paper-writing, subagent-driven-development, plan]
     requires_toolsets: [terminal, files]
-
+metadata.hermes.tags: []
 ---
 
 # Research Paper Writing Pipeline

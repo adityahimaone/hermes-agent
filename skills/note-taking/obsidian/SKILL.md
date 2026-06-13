@@ -3,6 +3,8 @@ name: obsidian
 description: |
   Read, search, create, and organize notes across multiple Obsidian vaults. Supports smart vault/folder resolution from natural commands. Shorthand trigger: "obi" — treating any mention of "obi" the same as "obsidian". Use when user wants to save/create notes, organize by category/folder, manage vaults, or references any Obsidian-related action. Triggers on: "obsidian", "obi", "catatan", "notes", "save ke vault", "masukin ke obsidian", "buat notes", vault paths, or any note creation request.
 version: 2.0.0
+license: MIT
+metadata.hermes.tags: []
 ---
 
 # Obsidian Multi-Vault Management

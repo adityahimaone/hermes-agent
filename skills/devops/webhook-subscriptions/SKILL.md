@@ -5,6 +5,8 @@ version: 1.0.0
 metadata:
   hermes:
     tags: [webhook, events, automation, integrations]
+license: MIT
+metadata.hermes.tags: []
 ---
 
 # Webhook Subscriptions

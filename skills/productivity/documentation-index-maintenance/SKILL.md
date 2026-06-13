@@ -3,6 +3,9 @@ name: documentation-index-maintenance
 description: Maintain and fix inconsistencies in documentation indexes, tables of contents, and structured markdown files
 type: skill
 tags: [documentation, maintenance, productivity, patch]
+version: 1.0.0
+license: MIT
+metadata.hermes.tags: []
 ---
 
 # Documentation Index Maintenance Skill

@@ -2,6 +2,9 @@
 name: github-ssh-token-workflow
 description: GitHub setup with SSH keys and understanding when tokens vs SSH are needed. Covers creating dedicated SSH keys, configuring SSH config, and the limitations of SSH vs gh CLI token requirements.
 category: github
+version: 1.0.0
+license: MIT
+metadata.hermes.tags: []
 ---
 
 # GitHub SSH + Token Workflow

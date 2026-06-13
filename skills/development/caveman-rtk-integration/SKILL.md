@@ -4,6 +4,8 @@ description: |
   Integrates Caveman templating engine with RTK (Rust Token Killer) for token-optimized output formatting.
   Provides a wrapper script and patterns for using Caveman templates to compress CLI output.
 version: 1.0.0
+license: MIT
+metadata.hermes.tags: []
 ---
 # Caveman + RTK Integration Skill
 

@@ -8,6 +8,7 @@ license: MIT
 metadata:
   hermes:
     tags: ["Obsidian", "Notes", "Note Management", "Vault", "Markdown", "obi", "Knowledge Base", "General Notes"]
+metadata.hermes.tags: []
 ---
 
 # Obi — Obsidian Notes Manager

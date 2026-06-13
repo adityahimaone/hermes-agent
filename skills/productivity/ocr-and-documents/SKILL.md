@@ -8,6 +8,7 @@ metadata:
   hermes:
     tags: [PDF, Documents, Research, Arxiv, Text-Extraction, OCR]
     related_skills: [powerpoint]
+metadata.hermes.tags: []
 ---
 
 # PDF & Document Extraction

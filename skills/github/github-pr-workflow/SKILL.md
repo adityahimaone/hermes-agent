@@ -8,6 +8,7 @@ metadata:
   hermes:
     tags: [GitHub, Pull-Requests, CI/CD, Git, Automation, Merge]
     related_skills: [github-auth, github-code-review]
+metadata.hermes.tags: []
 ---
 
 # GitHub Pull Request Workflow

@@ -14,6 +14,7 @@ metadata:
         description: Path to the LLM Wiki knowledge base directory
         default: "~/wiki"
         prompt: Wiki directory path
+metadata.hermes.tags: []
 ---
 
 # Karpathy's LLM Wiki

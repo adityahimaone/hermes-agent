@@ -10,6 +10,7 @@ license: MIT
 metadata:
   hermes:
     tags: [Finance, Accounting, Ledger, Transactions, Maintenance, Zenith, obi]
+metadata.hermes.tags: []
 ---
 # Zenith Finance Local File Maintenance
 

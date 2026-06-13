@@ -7,6 +7,7 @@ license: MIT
 metadata:
   hermes:
     tags: ["Syncthing", "Sync", "macOS", "Android", "Obsidian", "File Sync", "P2P"]
+metadata.hermes.tags: []
 ---
 
 # Syncthing Setup

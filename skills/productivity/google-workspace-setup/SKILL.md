@@ -2,6 +2,8 @@
 name: google-workspace-setup
 description: Properly set up Google Workspace OAuth2 authentication for Hermes agent, handling Python environment and module dependencies.
 version: 1.0.0
+license: MIT
+metadata.hermes.tags: []
 ---
 
 # Google Workspace Setup Skill

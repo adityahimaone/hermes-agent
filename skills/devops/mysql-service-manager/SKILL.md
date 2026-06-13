@@ -2,6 +2,9 @@
 name: mysql-service-manager
 description: Manages MySQL services via Homebrew with RTK integration for token optimization. Provides easy start/stop/restart/status commands and monitoring capabilities.
 category: devops
+version: 1.0.0
+license: MIT
+metadata.hermes.tags: []
 ---
 # MySQL Service Manager Skill
 

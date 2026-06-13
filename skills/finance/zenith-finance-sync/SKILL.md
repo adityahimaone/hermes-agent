@@ -7,6 +7,7 @@ license: MIT
 metadata:
   hermes:
     tags: [Finance, Accounting, Google Sheets, Automation, Zenith]
+metadata.hermes.tags: []
 ---
 
 # Zenith Finance to Google Sheets Auto-Sync Skill

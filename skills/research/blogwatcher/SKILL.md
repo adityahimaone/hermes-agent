@@ -10,6 +10,7 @@ metadata:
     homepage: https://github.com/JulienTant/blogwatcher-cli
 prerequisites:
   commands: [blogwatcher-cli]
+metadata.hermes.tags: []
 ---
 
 # Blogwatcher

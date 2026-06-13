@@ -8,6 +8,7 @@ metadata:
   hermes:
     tags: [Git, SSH, Authentication, Custom-Host, VPN, Network]
     related_skills: [github-auth, github-repo-management, github-pr-workflow]
+metadata.hermes.tags: []
 ---
 
 # SSH Authentication for Custom Git Hosts

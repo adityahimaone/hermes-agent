@@ -5,6 +5,8 @@ description: |
   Use when you need to build custom stock/scanning analysis that runs automatically 
   and saves results to Obsidian for daily review.
 version: 1.0.0
+license: MIT
+metadata.hermes.tags: []
 ---
 
 # Financial Analysis Automation Skill
