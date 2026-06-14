@@ -1,13 +1,13 @@
 ---
-name: zenith-finance-sync
-description: Auto-sync Zenith Finance data (transactions, ledger) to Google Sheets. Creates/updates a spreadsheet with Dashboard and History sheets.
-version: 1.0.0
-author: Hermes Agent
-license: MIT
+name: "zenith-finance-sync"
+description: "Use when auto-sync Zenith Finance data (transactions, ledger) to Google Sheets. Creates/updates a spreadsheet with Dashboard and History sheets."
+version: "1.0.0"
+author: "Hermes Agent"
+license: "MIT"
 metadata:
   hermes:
-    tags: [Finance, Accounting, Google Sheets, Automation, Zenith]
----
+    tags: ["Finance", "Accounting", "Google Sheets", "Automation", "Zenith"]
+----
 
 # Zenith Finance to Google Sheets Auto-Sync Skill
 

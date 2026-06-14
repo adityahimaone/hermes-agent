@@ -1,13 +1,13 @@
 ---
-name: zenith-finance
-description: "Advanced Finance & Asset Manager. Use whenever the user mentions 'zenith', 'finance', 'finance agent', 'keuangan', 'catat pengeluaran', 'cek saldo', 'update saldo', 'net worth', or sends a receipt/transaction image. Handles multi-account ledger, transaction logging, OCR receipt processing, and budget alerts."
-version: 1.0.0
-author: Hermes Agent
-license: MIT
+name: "zenith-finance"
+description: "Use when advanced Finance & Asset Manager. Use whenever the user mentions 'zenith', 'finance', 'finance agent', 'keuangan', 'catat pengeluaran', 'cek saldo', 'update saldo', 'net worth', or sends a receipt/transaction image. Handles multi-account ledger, transaction logging, OCR receipt processing, and budget alerts."
+version: "1.0.0"
+author: "Hermes Agent"
+license: "MIT"
 metadata:
   hermes:
     tags: ["Finance", "Accounting", "Budget", "OCR", "Asset Management", "Zenith"]
----
+----
 
 # Zenith Finance Agent
 

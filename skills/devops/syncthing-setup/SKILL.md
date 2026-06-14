@@ -1,13 +1,13 @@
 ---
-name: syncthing-setup
-description: Install and configure Syncthing for folder sync between macOS and Android devices. Covers brew install, service setup, web UI automation for folder creation, device ID extraction, and cross-device pairing instructions. Use when user needs to sync folders between Mac and phone/tablet.
-version: 1.0.0
-author: Hermes Agent (for Adit)
-license: MIT
+name: "syncthing-setup"
+description: "Use when install and configure Syncthing for folder sync between macOS and Android devices. Covers brew install, service setup, web UI automation for folder creation, device ID extraction, and cross-device pairing instructions. Use when user needs to sync folders between Mac and phone/tablet."
+version: "1.0.0"
+author: "Hermes Agent (for Adit)"
+license: "MIT"
 metadata:
   hermes:
     tags: ["Syncthing", "Sync", "macOS", "Android", "Obsidian", "File Sync", "P2P"]
----
+----
 
 # Syncthing Setup
 

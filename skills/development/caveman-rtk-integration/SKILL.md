@@ -1,10 +1,8 @@
 ---
-name: caveman-rtk-integration
-description: |
-  Integrates Caveman templating engine with RTK (Rust Token Killer) for token-optimized output formatting.
-  Provides a wrapper script and patterns for using Caveman templates to compress CLI output.
-version: 1.0.0
----
+name: "caveman-rtk-integration"
+description: "Use when integrates Caveman templating engine with RTK (Rust Token Killer) for token-optimized output formatting.\nProvides a wrapper script and patterns for using Caveman templates to compress CLI output.\n"
+version: "1.0.0"
+-----
 # Caveman + RTK Integration Skill
 
 This skill provides a reusable approach for integrating the Caveman JS templating engine with RTK to minimize token output when formatting CLI command results.

@@ -1,13 +1,13 @@
 ---
-name: zenith-finance-gsheets-sync
-description: Synchronize Zenith Finance ledger and transactions to Google Sheets with automatic updates. Creates/maintains a spreadsheet with Dashboard (summary, charts) and History (full transaction log) sheets.
-version: 1.0.0
-author: Hermes Agent
-license: MIT
+name: "zenith-finance-gsheets-sync"
+description: "Use when synchronize Zenith Finance ledger and transactions to Google Sheets with automatic updates. Creates/maintains a spreadsheet with Dashboard (summary, charts) and History (full transaction log) sheets."
+version: "1.0.0"
+author: "Hermes Agent"
+license: "MIT"
 metadata:
   hermes:
-    tags: [Finance, Google Sheets, Sync, Automation, Zenith]
----
+    tags: ["Finance", "Google Sheets", "Sync", "Automation", "Zenith"]
+----
 
 # Zenith Finance → Google Sheets Sync
 

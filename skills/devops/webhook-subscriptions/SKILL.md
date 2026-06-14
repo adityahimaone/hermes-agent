@@ -1,11 +1,11 @@
 ---
-name: webhook-subscriptions
-description: Create and manage webhook subscriptions for event-driven agent activation. Use when the user wants external services to trigger agent runs automatically.
-version: 1.0.0
+name: "webhook-subscriptions"
+description: "Use when create and manage webhook subscriptions for event-driven agent activation. Use when the user wants external services to trigger agent runs automatically."
+version: "1.0.0"
 metadata:
   hermes:
-    tags: [webhook, events, automation, integrations]
----
+    tags: ["webhook", "events", "automation", "integrations"]
+----
 
 # Webhook Subscriptions
 

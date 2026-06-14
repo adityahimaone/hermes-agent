@@ -1,16 +1,13 @@
 ---
-name: zenith-finance-maintenance
-description: |
-  Maintain Zenith Finance local files (Ledger.md and Transactions.md) in an easy-to-maintain format.
-  Provides simple key-value format for ledger, standard transaction format, helper scripts,
-  and procedures for fixing common formatting issues while maintaining compatibility with Google Sheets sync.
-version: 1.0.0
-author: Hermes Agent (for Adit)
-license: MIT
+name: "zenith-finance-maintenance"
+description: "Use when maintain Zenith Finance local files (Ledger.md and Transactions.md) in an easy-to-maintain format.\nProvides simple key-value format for ledger, standard transaction format, helper scripts,\nand procedures for fixing common formatting issues while maintaining compatibility with Google Sheets sync.\n"
+version: "1.0.0"
+author: "Hermes Agent (for Adit)"
+license: "MIT"
 metadata:
   hermes:
-    tags: [Finance, Accounting, Ledger, Transactions, Maintenance, Zenith, obi]
----
+    tags: ["Finance", "Accounting", "Ledger", "Transactions", "Maintenance", "Zenith", "obi"]
+-----
 # Zenith Finance Local File Maintenance
 
 This skill provides methods to maintain Zenith Finance's local files (Ledger.md and Transactions.md)

@@ -1,14 +1,14 @@
 ---
-name: git-ssh-custom-host
-description: Set up SSH authentication for custom Git hosts (non-standard ports, custom domains, VPN-dependent hosts) with verification workflow and troubleshooting for common connectivity issues.
-version: 1.0.0
-author: Hermes Agent
-license: MIT
+name: "git-ssh-custom-host"
+description: "Use when set up SSH authentication for custom Git hosts (non-standard ports, custom domains, VPN-dependent hosts) with verification workflow and troubleshooting for common connectivity issues."
+version: "1.0.0"
+author: "Hermes Agent"
+license: "MIT"
 metadata:
   hermes:
-    tags: [Git, SSH, Authentication, Custom-Host, VPN, Network]
-    related_skills: [github-auth, github-repo-management, github-pr-workflow]
----
+    tags: ["Git", "SSH", "Authentication", "Custom-Host", "VPN", "Network"]
+    related_skills: ["github-auth", "github-repo-management", "github-pr-workflow"]
+----
 
 # SSH Authentication for Custom Git Hosts
 
